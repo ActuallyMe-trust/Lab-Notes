@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { faces, profile, statusKeys } from '../site.config';
+
+type Log = CollectionEntry<'logs'>;
+
+ const logs = (await getCollection('logs'))
+  .filter((l: Log) => !l.data.draft)
+  .sort((a: Log, b: Log) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const statusCount = (s: string) => logs.filter((l: Log) => l.data.status === s).length;
+
+ const tagMap = new Map<string, number>();
+logs.forEach((l: Log) =>
+  l.data.tags.forEach((t: string) => tagMap.set(t, (tagMap.get(t) ?? 0) + 1))
+);
+const allTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+ const appData = JSON.stringify({
+  notes: logs.map((l: Log) => ({
+    id: l.id,
+    url: `/logs/${l.id}/`,
+    title: l.data.title,
+    status: l.data.status,
+    tags: l.data.tags,
+    date: fmt(l.data.pubDate),
+    ts: l.data.pubDate.getTime(),
+    summary: l.data.summary ?? '',
+  })),
+}).replace(/</g, '\\u003c');
+---
+<Base title="Lab Notes" path="~/logs">
+  <span slot="status" id="sb-status">♡ ready</span>
+  <script is:inline type="application/json" id="app-data" set:html={appData}></script>
+
+  <div class="layout">
+
+     <section class="main">
+
+      <div class="top">
+
+         <header class="mhead">
+          <div class="mh-side">
+            <div class="avatar avatar-sm">
+              <span class="avatar-ph" aria-hidden="true">(◕‿◕)</span>
+              <img src={profile.photo} alt={profile.name} onerror="this.remove()" />
+            </div>
+            <span class="handle">{profile.handle}</span>
+          </div>
+<pre class="banner banner-sm" aria-hidden="true">
+██╗      █████╗ ██████╗ 
+██║     ██╔══██╗██╔══██╗
+██║     ███████║██████╔╝
+██║     ██╔══██║██╔══██╗
+███████╗██║  ██║██████╔╝
+╚══════╝╚═╝  ╚═╝╚═════╝ 
+███╗   ██╗ ██████╗ ████████╗███████╗███████╗
+████╗  ██║██╔═══██╗╚══██╔══╝██╔════╝██╔════╝
+██╔██╗ ██║██║   ██║   ██║   █████╗  ███████╗
+██║╚██╗██║██║   ██║   ██║   ██╔══╝  ╚════██║
+██║ ╚████║╚██████╔╝   ██║   ███████╗███████║
+╚═╝  ╚═══╝ ╚═════╝    ╚═╝   ╚══════╝╚══════╝
+</pre>
+        </header>
+
+        <h1 class="sr-only">Lab Notes</h1>
+<pre class="banner banner-lg" aria-hidden="true">
+██╗      █████╗ ██████╗    ███╗   ██╗ ██████╗ ████████╗███████╗███████╗
+██║     ██╔══██╗██╔══██╗   ████╗  ██║██╔═══██╗╚══██╔══╝██╔════╝██╔════╝
+██║     ███████║██████╔╝   ██╔██╗ ██║██║   ██║   ██║   █████╗  ███████╗
+██║     ██╔══██║██╔══██╗   ██║╚██╗██║██║   ██║   ██║   ██╔══╝  ╚════██║
+███████╗██║  ██║██████╔╝   ██║ ╚████║╚██████╔╝   ██║   ███████╗███████║
+╚══════╝╚═╝  ╚═╝╚═════╝    ╚═╝  ╚═══╝ ╚═════╝    ╚═╝   ╚══════╝╚══════╝
+</pre>
+
+        <p class="tagline">// things I'm learning, breaking, and keeping</p>
+
+        <label class="prompt">
+          <span class="ps1">
+            <span class="u">lab</span><span class="at">@</span><span class="h">notes</span>
+            <span class="pth">~/logs</span> <span class="ar">❯</span>
+          </span>
+          <input id="search" type="text" placeholder="type a command, press enter (try: help)" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <span class="cursor" aria-hidden="true">█</span>
+        </label>
+
+        <div class="rule" hidden><span id="rule-label">output</span></div>
+      </div>
+
+      <div class="results" id="results">
+        <div id="output" class="output" hidden></div>
+
+        <ul id="log-list" hidden>
+          {logs.map((log: Log) => (
+            <li
+              class="log"
+              data-title={log.data.title.toLowerCase()}
+              data-status={log.data.status}
+              data-date={log.data.pubDate.getTime()}
+              data-tags={'|' + log.data.tags.join('|').toLowerCase() + '|'}
+              data-summary={(log.data.summary ?? '').toLowerCase()}
+            >
+              <span class="date">{fmt(log.data.pubDate)}</span>
+              <span
+                class={`face face-${log.data.status}`}
+                role="img"
+                aria-label={log.data.status}
+                title={`${log.data.status}: ${faces[log.data.status].note}`}
+              >{faces[log.data.status].face}</span>
+              <div class="body">
+                <a class="title" href={`/logs/${log.id}/`}>{log.data.title}</a>
+                {log.data.summary && <div class="dim">{log.data.summary}</div>}
+                <div class="tags">
+                  {log.data.tags.map((t: string) => (
+                    <button class="tag" data-tag={t.toLowerCase()}>#{t}</button>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p id="empty" class="empty" hidden>
+          <span class="face face-sad">(╥﹏╥)</span> no matches. type help for commands.
+        </p>
+      </div>
+
+    </section>
+
+     <aside class="side">
+
+      <fieldset class="box profile">
+        <legend>┤ profile ├</legend>
+        <div class="avatar">
+          <span class="avatar-ph" aria-hidden="true">(◕‿◕)</span>
+          <img src={profile.photo} alt={profile.name} onerror="this.remove()" />
+        </div>
+        <div class="who">
+          <strong>{profile.name}</strong>
+          <span class="handle">{profile.handle}</span>
+          <span class="dim">{profile.bio}</span>
+          <span class="online"><i></i> online</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ legend ├</legend>
+        <div class="col" id="filters">
+          <button class="opt" data-filter="all">
+            <span class="face face-all">(•‿•)</span>
+            <span class="opt-name">all<small>everything</small></span>
+            <span class="n">{logs.length}</span>
+          </button>
+          {statusKeys.map((key) => (
+            <button class="opt" data-filter={key}>
+              <span class={`face face-${key}`}>{faces[key].face}</span>
+              <span class="opt-name">{faces[key].label}<small>{faces[key].note}</small></span>
+              <span class="n">{statusCount(key)}</span>
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ sort ├</legend>
+        <div class="col" id="sorts">
+          <button class="opt" data-sort="newest"><span>↓</span><span>newest first</span><span></span></button>
+          <button class="opt" data-sort="oldest"><span>↑</span><span>oldest first</span><span></span></button>
+          <button class="opt" data-sort="az"><span>⇅</span><span>a → z</span><span></span></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ tags ├</legend>
+        <div class="cloud" id="tag-cloud">
+          {allTags.length === 0 && <span class="dim">no tags yet</span>}
+          {allTags.map(([t, n]) => (
+            <button class="chip" data-tag={t.toLowerCase()}>#{t} <span class="n">{n}</span></button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ actions ├</legend>
+        <div class="col">
+          <button id="reset" class="opt"><span>(&gt;_&lt;)</span><span>reset all</span><span></span></button>
+        </div>
+      </fieldset>
+
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/home.js';
+</script>
