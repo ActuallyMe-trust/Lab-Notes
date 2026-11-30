@@ -1,0 +1,121 @@
+---
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/doom.css';
+---
+<Base
+  title="Doom"
+  path="~/experiments/doom"
+  description="Doom running in the browser, with a themed canvas around it."
+>
+  <span slot="status" id="doom-sb">♡ doom · idle</span>
+
+  <div class="doom-page">
+    <a class="back" href="/">← cd ..</a>
+
+    <h1>Doom, on a canvas</h1>
+    <p class="dim">the real game, running in your browser. nothing is uploaded anywhere.</p>
+
+    <div class="doom-wrap">
+
+      <div class="doom-main">
+
+        <div class="doom-frame" id="doom-frame" tabindex="0">
+          <canvas id="doom-fire" aria-hidden="true"></canvas>
+
+          <div class="doom-overlay">
+<pre class="banner doom-title" aria-hidden="true">
+██████╗  ██████╗  ██████╗ ███╗   ███╗
+██╔══██╗██╔═══██╗██╔═══██╗████╗ ████║
+██║  ██║██║   ██║██║   ██║██╔████╔██║
+██║  ██║██║   ██║██║   ██║██║╚██╔╝██║
+██████╔╝╚██████╔╝╚██████╔╝██║ ╚═╝ ██║
+╚═════╝  ╚═════╝  ╚═════╝ ╚═╝     ╚═╝
+</pre>
+            <button id="doom-start" class="doom-start" type="button">▶ start</button>
+            <p id="doom-status" class="doom-status" role="status">looking for doom.jsdos …</p>
+          </div>
+
+          <div id="doom-mount" class="doom-mount"></div>
+          <button id="doom-exit" class="doom-exit" type="button" aria-label="Exit fullscreen">✕ exit fullscreen</button>
+        </div>
+
+        <div class="doom-bar">
+          <button id="doom-stop" type="button" disabled>■ stop</button>
+          <button id="doom-restart" type="button" disabled>↻ restart</button>
+          <button id="doom-full" type="button">⛶ fullscreen</button>
+          <label class="doom-pick">
+            <input id="doom-file" type="file" accept=".jsdos,.zip" />
+            choose a .jsdos bundle …
+          </label>
+          <span id="doom-source" class="dim">bundle: none yet</span>
+        </div>
+
+      </div>
+
+      <aside class="doom-side">
+
+        <fieldset class="box">
+          <legend>┤ keys ├</legend>
+          <dl class="doom-keys">
+            <dt>↑ ↓</dt><dd>move</dd>
+            <dt>← →</dt><dd>turn</dd>
+            <dt>ctrl</dt><dd>fire</dd>
+            <dt>space</dt><dd>open / use</dd>
+            <dt>shift</dt><dd>run</dd>
+            <dt>alt + ← →</dt><dd>strafe</dd>
+            <dt>1 – 7</dt><dd>weapons</dd>
+            <dt>tab</dt><dd>map</dd>
+            <dt>esc</dt><dd>menu</dd>
+          </dl>
+          <p class="dim doom-small">a keyboard is needed. there are no touch controls.</p>
+        </fieldset>
+
+        <fieldset class="box">
+          <legend>┤ setup ├</legend>
+          <ol class="doom-steps">
+            <li>make a <code>doom.jsdos</code> bundle (see below)</li>
+            <li>put it at <code>public/doom/doom.jsdos</code>, or use the picker</li>
+            <li>press start</li>
+          </ol>
+        </fieldset>
+
+      </aside>
+    </div>
+
+    <details class="doom-notes">
+      <summary>how to make doom.jsdos, and what you may host</summary>
+
+      <p>
+        A <code>.jsdos</code> bundle is a zip file holding the DOS game plus one small settings file.
+      </p>
+      <ol>
+        <li>Make a folder and put the DOS game files in it, at least <code>DOOM.EXE</code> and <code>DOOM1.WAD</code>.</li>
+        <li>
+          Inside that folder make another folder named <code>.jsdos</code>
+          (VS Code lets you create it), and in it a file named <code>dosbox.conf</code> containing:
+          <pre><code>[autoexec]
+mount c .
+c:
+doom.exe</code></pre>
+        </li>
+        <li>Zip the <strong>contents</strong> of the folder (not the folder itself) and rename the zip to <code>doom.jsdos</code>.</li>
+      </ol>
+
+      <p>
+        <strong>What you can host publicly:</strong> the shareware episode (<code>doom1.wad</code>) may be shared freely.
+        Do not put the paid, full game files on a public site. If you want a fully free game, Freedoom is a free replacement
+        set of levels, but it needs a Doom engine that can load it, so it will not drop into the DOS bundle above without changes.
+      </p>
+
+      <p class="dim">
+        The engine (js-dos) is downloaded from the internet when you press start, so the first start needs a connection.
+        The game and its files stay in your browser.
+      </p>
+    </details>
+
+  </div>
+</Base>
+
+<script>
+  import '../../../lib/doom/player.js';
+</script>

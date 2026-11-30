@@ -1,0 +1,114 @@
+---
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/badapple.css';
+---
+<Base title="Bad Apple" path="~/experiments/bad-apple">
+  <span slot="status" id="ba-status">♡ ready</span>
+
+  <div class="layout">
+
+    <section class="main">
+      <div class="top">
+        <a class="back" href="/">← back to ~/logs</a>
+        <h1 class="ba-title">bad <span>apple</span>!! ♡</h1>
+        <p class="tagline">// a video drawn live on a canvas, in sync with its own music</p>
+      </div>
+
+      <div class="results">
+        <div class="ba-stage" id="ba-stage">
+          <canvas id="ba-canvas" aria-label="Bad Apple, drawn on a canvas"></canvas>
+          <video id="ba-video" class="ba-video-hidden" playsinline preload="auto"></video>
+        </div>
+
+        <div class="ba-controls">
+          <button class="opt ba-play" id="ba-play">
+            <span id="ba-play-icon">▶</span><span id="ba-play-label">play</span><span></span>
+          </button>
+          <input id="ba-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="seek" />
+          <span class="ba-time" id="ba-time">0:00 / 0:00</span>
+        </div>
+
+        <p class="dim ba-keys">
+          keys: <b>space</b> play/pause · <b>← →</b> seek 5s · <b>f</b> fullscreen · <b>m</b> mute
+        </p>
+      </div>
+    </section>
+
+    <aside class="side">
+
+      <fieldset class="box">
+        <legend>┤ source ├</legend>
+        <div class="field">
+          <label for="ba-file">pick a video from your device</label>
+          <input id="ba-file" type="file" accept="video/*" />
+        </div>
+        <div class="dim gnote">
+          The video is not part of this site. It plays from inside your device and is never uploaded.
+          Or put a copy at <b>public/bad-apple/bad-apple.mp4</b>.
+        </div>
+        <div class="dim gnote" id="ba-msg">looking for the video …</div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ display ├</legend>
+        <div class="field">
+          <label for="ba-mode">render mode</label>
+          <select id="ba-mode">
+            <option value="ascii">ascii text</option>
+            <option value="onebit">1-bit pixels</option>
+            <option value="tone">tone pixels</option>
+            <option value="halftone">halftone dots</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ba-detail">detail <span id="ba-detail-v">110</span></label>
+          <input id="ba-detail" type="range" min="40" max="240" step="5" value="110" />
+        </div>
+        <div class="field" id="ba-thresh-row">
+          <label for="ba-thresh">threshold <span id="ba-thresh-v">0.5</span></label>
+          <input id="ba-thresh" type="range" min="0.1" max="0.9" step="0.05" value="0.5" />
+        </div>
+        <label class="check"><input id="ba-invert" type="checkbox" /> invert brightness</label>
+        <label class="check"><input id="ba-loop" type="checkbox" /> loop</label>
+        <button class="opt spaced" id="ba-full"><span>⛶</span><span>fullscreen</span><span></span></button>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ sound ├</legend>
+        <div class="field">
+          <label for="ba-volume">volume</label>
+          <input id="ba-volume" type="range" min="0" max="1" step="0.05" value="1" />
+        </div>
+        <button class="opt" id="ba-mute"><span>♪</span><span id="ba-mute-label">sound on</span><span></span></button>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ sync ├</legend>
+        <div class="stat"><b>video time</b><span id="ba-t">0.000 s</span></div>
+        <div class="stat"><b>frame</b><span id="ba-frame">0</span></div>
+        <div class="stat"><b>drawn / sec</b><span id="ba-fps">0</span></div>
+        <div class="stat"><b>dropped frames</b><span id="ba-dropped">0</span></div>
+        <div class="stat"><b>grid</b><span id="ba-res">0 × 0</span></div>
+        <div class="dim gnote">
+          Picture and sound come from the same video element, so they cannot drift apart.
+          Each frame is drawn at the moment the browser presents it.
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ credits ├</legend>
+        <div class="dim gnote">
+          Music: "Bad Apple!! feat. nomico" by Alstroemeria Records.<br />
+          Original video: Anira.<br />
+          Touhou Project: ZUN.<br />
+          This player: idea and coded by Stella Jane (@astrid.serenova)
+        </div>
+      </fieldset>
+
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import '../../../lib/badapple/player';
+</script>

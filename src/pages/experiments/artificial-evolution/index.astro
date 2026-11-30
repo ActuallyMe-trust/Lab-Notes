@@ -1,0 +1,244 @@
+---
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/evolution.css';
+---
+<Base title="Artificial Evolution" path="~/experiments/artificial-evolution">
+  <span slot="status" id="status">♡ ready</span>
+
+  <div class="layout">
+
+   
+    <section class="main">
+      <div class="top">
+        <a class="back" href="/">← back to ~/logs</a>
+        <h1 class="evo-title">artificial <span>evolution</span> ♡</h1>
+        <p class="tagline">// POC-009 · a browser-based artificial life laboratory</p>
+      </div>
+
+      <div class="results">
+        <div class="stage">
+          <canvas id="cv" width="800" height="500" aria-label="simulation view"></canvas>
+        </div>
+        <p class="dim legend-line">
+          <span class="dot-org">●</span> prey ·
+          <span class="dot-pred">◆</span> predator ·
+          <span class="dot-food">■</span> food ·
+          <span class="dot-haz">◯</span> hazard · color prey by
+          <select id="colorby" class="inline-select" aria-label="color prey by">
+            <option value="energy">energy</option>
+            <option value="speed">speed</option>
+            <option value="vision">vision</option>
+            <option value="metabolism">metabolism</option>
+            <option value="efficiency">efficiency</option>
+            <option value="reproduction">breed at</option>
+            <option value="lifespan">lifespan</option>
+          </select>
+          <span class="dim">(blue = low gene, red = high)</span>
+        </p>
+
+        <section class="panel">
+          <h2>┤ population history ├</h2>
+          <canvas id="pgraph" width="800" height="150" aria-label="population over time"></canvas>
+          <p class="dim panel-note">
+            <span class="dot-org">━</span> prey ·
+            <span class="dot-pred">━</span> predators ·
+            <span id="cmp-note">pick a saved run under "data" to overlay it</span>
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>┤ average genes over time ├</h2>
+          <canvas id="ggraph" width="800" height="170" aria-label="average gene values over time"></canvas>
+          <p class="dim panel-note">
+            prey only · lines: speed, vision, metabolism, efficiency, breed at, lifespan (same colors as the bars)
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>┤ trait distribution ├</h2>
+          <label class="inline-label" for="hgene">gene
+            <select id="hgene" class="inline-select"></select>
+          </label>
+          <canvas id="hgraph" width="800" height="130" aria-label="distribution of a gene right now"></canvas>
+          <p class="dim panel-note">filled bars = prey · outlined bars = predators · x axis: gene value 0 to 1</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="side">
+
+      <fieldset class="box">
+        <legend>┤ controls ├</legend>
+        <div class="col">
+          <button class="opt" id="btn-run"><span id="run-icon">▶</span><span id="run-label">start</span><span></span></button>
+          <button class="opt" id="btn-reset"><span>(&gt;_&lt;)</span><span>reset</span><span></span></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ speed ├</legend>
+        <div class="col" id="speeds">
+          <button class="opt active" data-speed="1"><span>»</span><span>1×</span><span></span></button>
+          <button class="opt" data-speed="3"><span>»</span><span>3×</span><span></span></button>
+          <button class="opt" data-speed="8"><span>»</span><span>8×</span><span></span></button>
+          <button class="opt" data-speed="20"><span>»</span><span>20×</span><span></span></button>
+        </div>
+        <div class="field spaced">
+          <label for="render-every">draw every</label>
+          <select id="render-every">
+            <option value="1">frame (smoothest)</option>
+            <option value="2">2nd frame</option>
+            <option value="4">4th frame (lightest)</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ experiment ├</legend>
+        <div class="field">
+          <label for="preset">preset</label>
+          <select id="preset"></select>
+        </div>
+        <div class="dim gnote" id="preset-note"></div>
+        <div class="col spaced">
+          <button class="opt" id="btn-preset"><span>▣</span><span>load preset + reset</span><span></span></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ stats ├</legend>
+        <div class="stat"><b>tick</b><span id="s-tick">0</span></div>
+        <div class="stat"><b>population</b><span id="s-pop">0</span></div>
+        <div class="stat"><b>prey</b><span id="s-prey">0</span></div>
+        <div class="stat"><b>predators</b><span id="s-pred">0</span></div>
+        <div class="stat"><b>generation</b><span id="s-gen">0</span></div>
+        <div class="stat"><b>births</b><span id="s-births">0</span></div>
+        <div class="stat"><b>deaths</b><span id="s-deaths">0</span></div>
+        <div class="stat"><b>kills</b><span id="s-kills">0</span></div>
+        <div class="stat"><b>mutations</b><span id="s-mut">0</span></div>
+        <div class="stat"><b>food</b><span id="s-food">0</span></div>
+        <div class="stat"><b>avg energy</b><span id="s-energy">0</span></div>
+        <div class="stat"><b>avg age</b><span id="s-age">0</span></div>
+        <div class="stat"><b>gene diversity</b><span id="s-div">0</span></div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ genetics ├</legend>
+        <div id="gene-rows"></div>
+        <div class="dim gnote">average of each gene (prey)</div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ evolution ├</legend>
+        <div class="field">
+          <label for="inherit">inheritance</label>
+          <select id="inherit">
+            <option value="asexual">asexual (clone + mutate)</option>
+            <option value="crossover">crossover (two parents)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mrate">mutation chance <span id="mrate-v">0.15</span></label>
+          <input id="mrate" type="range" min="0" max="1" step="0.01" value="0.15" />
+        </div>
+        <div class="field">
+          <label for="msize">mutation size <span id="msize-v">0.08</span></label>
+          <input id="msize" type="range" min="0" max="0.4" step="0.01" value="0.08" />
+        </div>
+        <div class="field">
+          <label for="maxpop">max population <span id="maxpop-v">300</span></label>
+          <input id="maxpop" type="range" min="20" max="600" step="10" value="300" />
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ environment ├</legend>
+        <div class="field">
+          <label for="seed">seed <span class="dim">(applies on reset)</span></label>
+          <input id="seed" type="number" value="12345" min="0" step="1" />
+        </div>
+        <div class="field">
+          <label for="pop">start prey <span id="pop-v">60</span></label>
+          <input id="pop" type="range" min="5" max="300" step="5" value="60" />
+        </div>
+        <div class="field">
+          <label for="preds">start predators <span id="preds-v">0</span></label>
+          <input id="preds" type="range" min="0" max="40" step="1" value="0" />
+        </div>
+        <div class="field">
+          <label for="hazn">hazard zones <span id="hazn-v">0</span></label>
+          <input id="hazn" type="range" min="0" max="12" step="1" value="0" />
+        </div>
+        <div class="field">
+          <label for="rate">food spawn / tick <span id="rate-v">0.6</span></label>
+          <input id="rate" type="range" min="0" max="3" step="0.1" value="0.6" />
+        </div>
+        <div class="field">
+          <label for="cap">food cap <span id="cap-v">150</span></label>
+          <input id="cap" type="range" min="10" max="400" step="10" value="150" />
+        </div>
+        <div class="field">
+          <label for="diff">difficulty <span id="diff-v">0</span></label>
+          <input id="diff" type="range" min="0" max="1" step="0.05" value="0" />
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ events ├</legend>
+        <div class="col" id="evbtns">
+          <button class="opt" data-event="famine"><span>✕</span><span>famine</span><span></span></button>
+          <button class="opt" data-event="bloom"><span>✿</span><span>food bloom</span><span></span></button>
+          <button class="opt" data-event="stress"><span>↯</span><span>metabolic stress</span><span></span></button>
+          <button class="opt" data-event="hazards"><span>◯</span><span>add hazards</span><span></span></button>
+          <button class="opt" data-event="cleanse"><span>○</span><span>clear hazards</span><span></span></button>
+          <button class="opt" data-event="predators"><span>◆</span><span>add predators</span><span></span></button>
+        </div>
+        <div class="dim gnote" id="evlog">no events yet</div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ performance ├</legend>
+        <div class="stat"><b>worker</b><span id="p-worker">starting</span></div>
+        <div class="stat"><b>ticks / sec</b><span id="p-ups">0</span></div>
+        <div class="stat"><b>avg tick</b><span id="p-avg">0 ms</span></div>
+        <div class="stat"><b>slowest tick</b><span id="p-max">0 ms</span></div>
+        <div class="stat"><b>frames / sec</b><span id="p-fps">0</span></div>
+        <div class="stat"><b>organisms</b><span id="p-orgs">0</span></div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>┤ data ├</legend>
+        <div class="col">
+          <button class="opt" id="btn-save"><span>↓</span><span>save this run</span><span></span></button>
+        </div>
+        <div class="field spaced">
+          <label for="saved">saved runs</label>
+          <select id="saved"><option value="">no saved runs</option></select>
+        </div>
+        <div class="col">
+          <button class="opt" id="btn-load"><span>↑</span><span>load</span><span></span></button>
+          <button class="opt" id="btn-del"><span>✕</span><span>delete</span><span></span></button>
+        </div>
+        <div class="field spaced">
+          <label for="cmp">compare with</label>
+          <select id="cmp"><option value="">none</option></select>
+        </div>
+        <div class="col">
+          <button class="opt" id="btn-json"><span>⇩</span><span>export JSON</span><span></span></button>
+          <button class="opt" id="btn-csv"><span>⇩</span><span>export CSV</span><span></span></button>
+        </div>
+        <div class="field spaced">
+          <label for="import">import run (.json)</label>
+          <input id="import" type="file" accept=".json,application/json" />
+        </div>
+        <div class="dim gnote" id="msg"></div>
+      </fieldset>
+
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import '../../../lib/evolution/app';
+</script>

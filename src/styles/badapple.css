@@ -1,0 +1,164 @@
+.ba-title {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 1.6rem;
+  color: var(--strong);
+}
+.ba-title span {
+  color: var(--accent);
+}
+
+.ba-stage {
+  position: relative;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg);
+  overflow: hidden;
+  line-height: 0;
+}
+.ba-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ba-video-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ba-stage:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+.ba-stage:fullscreen canvas {
+  width: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+}
+
+.ba-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2ch;
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.ba-controls .ba-play {
+  width: auto;
+  flex: none;
+}
+.ba-controls input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.ba-time {
+  flex: none;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.ba-keys {
+  margin: 0.6rem 0 0;
+  font-size: 0.9em;
+}
+.ba-keys b {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 1ch;
+}
+.stat b {
+  font-weight: 400;
+  color: var(--dim);
+}
+.stat span {
+  color: var(--strong);
+}
+.gnote {
+  margin-top: 0.4rem;
+  font-size: 0.85em;
+}
+.gnote b {
+  color: var(--accent);
+  font-weight: 400;
+}
+#ba-msg.err {
+  color: var(--p3);
+}
+
+.field {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.6rem;
+}
+.field[hidden] {
+  display: none;
+}
+.field label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1ch;
+  color: var(--dim);
+}
+.field label span:last-child {
+  color: var(--strong);
+}
+.field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.field select {
+  width: 100%;
+  padding: 0.2rem 0.6ch;
+  background: var(--bg);
+  color: var(--strong);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+}
+.field select:focus {
+  outline: 0;
+  border-color: var(--accent);
+}
+.field input[type="file"] {
+  width: 100%;
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--dim);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  margin: 0.2rem 0;
+  color: var(--dim);
+}
+.check input {
+  accent-color: var(--accent);
+}
+.opt.spaced {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 800px) {
+  .ba-controls {
+    padding: 0.35rem 0.5rem;
+    gap: 0.8ch;
+  }
+}

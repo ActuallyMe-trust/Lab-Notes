@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import { accents, faces, profile, statusKeys } from '../site.config';
+
+interface Props {
+  title: string;
+  path?: string;
+  description?: string;
+}
+const {
+  title,
+  path = '~/logs',
+  description = 'My lab notes: what I am learning, breaking and keeping.',
+} = Astro.props;
+
+const fullTitle = title === 'Lab Notes' ? '♡ Lab Notes' : `${title} — Lab Notes`;
+
+ const siteData = JSON.stringify({ accents, faces, profile, statusKeys }).replace(/</g, '\\u003c');
+---
+<html lang="en" data-mode="dark" data-accent="pink">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#09090a" />
+
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href={profile.photo} />
+
+     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+     <script is:inline>
+      (function () {
+        var mode, accent;
+        try {
+          mode = localStorage.getItem('mode');
+          accent = localStorage.getItem('accent');
+        } catch (e) {}
+        if (mode !== 'light' && mode !== 'dark') {
+          mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        if (!accent) accent = 'pink';
+        document.documentElement.dataset.mode = mode;
+        document.documentElement.dataset.accent = accent;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', mode === 'light' ? '#f5f5f6' : '#09090a');
+      })();
+    </script>
+  </head>
+  <body>
+    <script is:inline type="application/json" id="site-data" set:html={siteData}></script>
+
+    <div class="term">
+
+      <header class="titlebar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <a class="wtitle" href="/">lab-notes <span class="dim">— {path}</span></a>
+        <div class="tb-right">
+          <button class="theme-toggle" data-accent-cycle type="button" title="change accent color" aria-label="Change accent color">
+            <span class="swatch">●</span> <span data-accent-name>pink</span>
+          </button>
+          <button class="theme-toggle" data-mode-toggle type="button" title="light / dark" aria-label="Toggle light and dark mode">
+            <span class="t-dark">☾ dark</span><span class="t-light">☼ light</span>
+          </button>
+        </div>
+      </header>
+
+      <main><slot /></main>
+
+      <footer class="statusbar">
+        <span class="sb-mode">♡ LAB</span>
+        <span class="sb-path">{path}</span>
+        <span class="sb-grow"><slot name="status"><span class="dim">ready</span></slot></span>
+        <span class="sb-face">(◕‿◕)</span>
+      </footer>
+
+    </div>
+
+    <script>
+      import '../scripts/theme.js';
+    </script>
+  </body>
+</html>

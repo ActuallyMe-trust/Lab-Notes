@@ -1,0 +1,186 @@
+/* Styles only for /experiments/artificial-evolution/
+   Reuses the theme variables (--accent, --panel, --line ...) from global.css,
+   so light / dark / accent colors all work automatically. */
+
+.evo-title {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 1.6rem;
+  color: var(--strong);
+}
+.evo-title span {
+  color: var(--accent);
+}
+
+/* the simulation canvas frame */
+.stage {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--panel);
+  overflow: hidden;
+  line-height: 0;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.legend-line {
+  margin: 0.6rem 0 0;
+}
+.dot-org {
+  color: var(--accent);
+}
+.dot-pred {
+  color: #ff5d6c;
+}
+.dot-food {
+  color: var(--p3);
+}
+.dot-haz {
+  color: rgba(255, 90, 90, 0.8);
+}
+
+/* graph panels under the canvas */
+.panel {
+  margin-top: 1rem;
+  padding: 0.5rem 0.8rem 0.7rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.panel h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--accent);
+}
+.panel canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.panel-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.9em;
+}
+.inline-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--dim);
+}
+
+/* rows in the sidebar */
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 1ch;
+}
+.stat b {
+  font-weight: 400;
+  color: var(--dim);
+}
+.stat span {
+  color: var(--strong);
+}
+
+/* genetics bars */
+.gene {
+  display: grid;
+  grid-template-columns: 10ch 1fr 4ch;
+  align-items: center;
+  gap: 1ch;
+  margin-bottom: 0.25rem;
+}
+.gbar {
+  height: 0.55rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.gbar i {
+  display: block;
+  height: 100%;
+  width: 0;
+}
+.gval {
+  text-align: right;
+  color: var(--strong);
+}
+.gnote {
+  margin-top: 0.3rem;
+  font-size: 0.85em;
+}
+#msg.err {
+  color: var(--p3);
+}
+
+/* sliders, number input, selects, file input */
+.field {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.6rem;
+}
+.field:last-child {
+  margin-bottom: 0;
+}
+.field.spaced {
+  margin-top: 0.6rem;
+}
+.col.spaced {
+  margin-top: 0.5rem;
+}
+.field label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1ch;
+  color: var(--dim);
+}
+.field label span:last-child {
+  color: var(--strong);
+}
+.field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.field input[type="number"],
+.field select,
+.inline-select {
+  padding: 0.2rem 0.6ch;
+  background: var(--bg);
+  color: var(--strong);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+}
+.field input[type="number"],
+.field select {
+  width: 100%;
+}
+.field input[type="number"]:focus,
+.field select:focus,
+.inline-select:focus {
+  outline: 0;
+  border-color: var(--accent);
+}
+.inline-select {
+  padding: 0 0.5ch;
+  margin: 0 0.3ch;
+}
+
+.field input[type="file"] {
+  width: 100%;
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--dim);
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

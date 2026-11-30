@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { faces } from '../../site.config';
+
+type Log = CollectionEntry<'logs'>;
+
+ export async function getStaticPaths() {
+  const logs = await getCollection('logs');
+  return logs
+    .filter((log: Log) => !log.data.draft)
+    .map((log: Log) => ({ params: { id: log.id }, props: { log } }));
+}
+
+const { log } = Astro.props as { log: Log };
+const { Content } = await render(log);  
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const s = log.data.status;
+---
+<Base title={log.data.title} path={`~/logs/${log.id}`} description={log.data.summary}>
+  <article class="page">
+    <a class="back" href="/">← cd ..</a>
+
+    <h1>{log.data.title}</h1>
+
+    <p class="meta">
+      <span class="dim">{fmt(log.data.pubDate)}</span>
+      <span class={`face face-${s}`}>{faces[s].face}</span>
+      <span class="dim">{s} · {faces[s].note}</span>
+      {log.data.updatedDate && <span class="dim">· updated {fmt(log.data.updatedDate)}</span>}
+    </p>
+
+    {log.data.tags.length > 0 && (
+      <p class="pagetags">{log.data.tags.map((t: string) => <span>#{t}</span>)}</p>
+    )}
+
+    <hr />
+
+    <div class="note">
+      <Content />
+    </div>
+  </article>
+</Base>
