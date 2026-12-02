@@ -6,7 +6,10 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "architecture": "node scripts/generate-architecture.mjs",
+    "predev": "npm run architecture",
     "dev": "astro dev",
+    "prebuild": "npm run architecture",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

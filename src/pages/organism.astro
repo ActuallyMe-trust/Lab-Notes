@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/organism.css';
+---
+<Base title="organism" path="~/organism">
+  <span slot="status" id="organism-sb">♡ organism · resting</span>
+
+  <section class="organism-page">
+    <header class="organism-head">
+      <h1>organism</h1>
+      <p id="organism-summary" class="organism-summary" aria-live="polite"></p>
+    </header>
+
+    <div
+      id="organism-stage"
+      class="organism-stage"
+      data-state="DORMANT"
+      aria-label="The site's anatomy"
+    >
+      <canvas
+        id="organism-canvas"
+        tabindex="0"
+        aria-label="A slime. Poke it, or press Enter, to reveal the site's anatomy."
+      ></canvas>
+
+      <svg
+        id="anatomy-svg"
+        class="anatomy-svg"
+        role="tree"
+        aria-label="Project structure"
+      ></svg>
+
+      <p id="organism-message" class="organism-message" role="status" hidden></p>
+      <p id="organism-hint" class="organism-hint">waking up…</p>
+      <div id="organism-tooltip" class="organism-tooltip" hidden></div>
+
+      <button id="ctl-reveal" class="ctl ctl-reveal" type="button">
+        reveal anatomy
+      </button>
+
+      <div id="organism-controls" class="organism-controls">
+        <label class="ctl-search">
+          <span class="sr-only">Search files</span>
+          <input
+            id="ctl-search"
+            type="search"
+            placeholder="search  ( / )"
+            autocomplete="off"
+            spellcheck="false"
+            disabled
+          />
+        </label>
+        <span id="ctl-search-count" class="ctl-search-count" aria-live="polite"></span>
+
+        <button id="ctl-expand" class="ctl" type="button" disabled>expand all</button>
+        <button id="ctl-collapse-all" class="ctl" type="button" disabled>collapse all</button>
+        <button id="ctl-fit" class="ctl" type="button" disabled>fit</button>
+        <button id="ctl-zoom-out" class="ctl" type="button" aria-label="Zoom out" disabled>-</button>
+        <button id="ctl-zoom-in" class="ctl" type="button" aria-label="Zoom in" disabled>+</button>
+
+        <button id="ctl-mode" class="ctl" type="button" aria-pressed="false" disabled>structure</button>
+
+        <label class="ctl-field">
+          <span class="sr-only">Show</span>
+          <select id="ctl-filter" disabled>
+            <option value="all">everything</option>
+            <option value="dirs">folders only</option>
+          </select>
+        </label>
+
+        <label class="ctl-check">
+          <input id="ctl-changes" type="checkbox" disabled />
+          <span>changes</span>
+        </label>
+
+        <label class="ctl-field">
+          <span class="sr-only">Compare with build</span>
+          <select id="ctl-base" disabled></select>
+        </label>
+
+        <button
+          id="ctl-legend"
+          class="ctl"
+          type="button"
+          aria-expanded="false"
+          aria-controls="organism-legend"
+          disabled
+        >legend</button>
+        <button id="ctl-reset" class="ctl" type="button" disabled>back to slime</button>
+      </div>
+
+      <div id="organism-legend" class="organism-legend" data-mode="structure" hidden>
+        <h2>Legend</h2>
+        <ul>
+          <li><b>Large center</b>: the project root</li>
+          <li><b>Round nodes</b>: folders. Click to select, click again to close.</li>
+          <li><b>Squares</b>: source code</li>
+          <li><b>Stars</b>: configuration</li>
+          <li><b>Diamonds</b>: stylesheets</li>
+          <li><b>Hexagons</b>: content and documents</li>
+          <li><b>Pills</b>: data files</li>
+          <li><b>Dots</b>: static assets</li>
+          <li><b>+ ~ → ×</b>: new, modified, renamed, removed since the compared build</li>
+          <li><b>Dependency mode</b>: solid lines are confirmed imports, dashed are inferred, short stubs are unresolved</li>
+        </ul>
+      </div>
+
+      <aside id="inspector" class="inspector" aria-label="Entity inspection" hidden>
+        <button
+          class="inspector-close"
+          type="button"
+          data-inspector-close
+          aria-label="Close inspection panel"
+        >x</button>
+        <div data-inspector-body></div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../lib/organism/app.js';
+</script>

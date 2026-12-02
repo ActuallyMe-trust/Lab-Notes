@@ -1,0 +1,721 @@
+{
+ "schemaVersion": 1,
+ "buildId": "build-001-e52d90ba",
+ "generatedAt": "2026-12-01T21:57:07.452Z",
+ "analyzer": "static-text-v1",
+ "analyzed": [
+  "astro.config.mjs",
+  "scripts/generate-architecture.mjs",
+  "scripts/lib/dependencies.mjs",
+  "src/content.config.ts",
+  "src/layouts/Base.astro",
+  "src/lib/badapple/player.ts",
+  "src/lib/badapple/render.ts",
+  "src/lib/doom/fire.js",
+  "src/lib/doom/player.js",
+  "src/lib/evolution/app.ts",
+  "src/lib/evolution/engine.ts",
+  "src/lib/evolution/persistence.ts",
+  "src/lib/evolution/presets.ts",
+  "src/lib/evolution/protocol.ts",
+  "src/lib/evolution/random.ts",
+  "src/lib/evolution/validate.ts",
+  "src/lib/faces.ts",
+  "src/lib/organism/app.js",
+  "src/lib/organism/comparison.js",
+  "src/lib/organism/config.js",
+  "src/lib/organism/creature.js",
+  "src/lib/organism/graph.js",
+  "src/lib/organism/inspector.js",
+  "src/lib/organism/layout-client.js",
+  "src/lib/organism/layout-serialize.js",
+  "src/lib/organism/manifest.js",
+  "src/lib/organism/panzoom.js",
+  "src/lib/organism/random.js",
+  "src/lib/organism/transformation.js",
+  "src/lib/organism/tree-layout.js",
+  "src/lib/organism/tree-renderer.js",
+  "src/pages/experiments/artificial-evolution/index.astro",
+  "src/pages/experiments/bad-apple/index.astro",
+  "src/pages/experiments/doom/index.astro",
+  "src/pages/index.astro",
+  "src/pages/logs/[id].astro",
+  "src/pages/organism.astro",
+  "src/scripts/home.js",
+  "src/scripts/theme.js",
+  "src/site.config.ts",
+  "src/styles/badapple.css",
+  "src/styles/doom.css",
+  "src/styles/evolution.css",
+  "src/styles/global.css",
+  "src/styles/organism.css",
+  "src/workers/evolution.worker.ts",
+  "src/workers/layout.worker.js"
+ ],
+ "edges": [
+  {
+   "from": "scripts/generate-architecture.mjs",
+   "to": "scripts/lib/dependencies.mjs",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./lib/dependencies.mjs"
+  },
+  {
+   "from": "scripts/generate-architecture.mjs",
+   "to": "src/lib/organism/comparison.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../src/lib/organism/comparison.js"
+  },
+  {
+   "from": "scripts/generate-architecture.mjs",
+   "to": "src/lib/organism/config.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../src/lib/organism/config.js"
+  },
+  {
+   "from": "scripts/generate-architecture.mjs",
+   "to": "src/lib/organism/graph.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../src/lib/organism/graph.js"
+  },
+  {
+   "from": "scripts/generate-architecture.mjs",
+   "to": "src/lib/organism/manifest.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../src/lib/organism/manifest.js"
+  },
+  {
+   "from": "scripts/lib/dependencies.mjs",
+   "to": "src/lib/organism/graph.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../src/lib/organism/graph.js"
+  },
+  {
+   "from": "src/layouts/Base.astro",
+   "to": "public/favicon.svg",
+   "kind": "asset",
+   "confidence": "inferred",
+   "specifier": "/favicon.svg"
+  },
+  {
+   "from": "src/layouts/Base.astro",
+   "to": "src/pages/index.astro",
+   "kind": "link",
+   "confidence": "inferred",
+   "specifier": "/"
+  },
+  {
+   "from": "src/layouts/Base.astro",
+   "to": "src/scripts/theme.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../scripts/theme.js"
+  },
+  {
+   "from": "src/layouts/Base.astro",
+   "to": "src/site.config.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../site.config"
+  },
+  {
+   "from": "src/layouts/Base.astro",
+   "to": "src/styles/global.css",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../styles/global.css"
+  },
+  {
+   "from": "src/lib/badapple/player.ts",
+   "to": "src/lib/badapple/render.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./render"
+  },
+  {
+   "from": "src/lib/doom/player.js",
+   "to": "src/lib/doom/fire.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./fire.js"
+  },
+  {
+   "from": "src/lib/evolution/app.ts",
+   "to": "src/lib/evolution/engine.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./engine"
+  },
+  {
+   "from": "src/lib/evolution/app.ts",
+   "to": "src/lib/evolution/persistence.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./persistence"
+  },
+  {
+   "from": "src/lib/evolution/app.ts",
+   "to": "src/lib/evolution/presets.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./presets"
+  },
+  {
+   "from": "src/lib/evolution/app.ts",
+   "to": "src/lib/evolution/protocol.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./protocol"
+  },
+  {
+   "from": "src/lib/evolution/app.ts",
+   "to": "src/lib/evolution/validate.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./validate"
+  },
+  {
+   "from": "src/lib/evolution/app.ts",
+   "to": "src/workers/evolution.worker.ts",
+   "kind": "url",
+   "confidence": "confirmed",
+   "specifier": "../../workers/evolution.worker.ts"
+  },
+  {
+   "from": "src/lib/evolution/app.ts",
+   "to": "src/workers/evolution.worker.ts",
+   "kind": "worker",
+   "confidence": "confirmed",
+   "specifier": "../../workers/evolution.worker.ts"
+  },
+  {
+   "from": "src/lib/evolution/engine.ts",
+   "to": "src/lib/evolution/random.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./random"
+  },
+  {
+   "from": "src/lib/evolution/persistence.ts",
+   "to": "src/lib/evolution/engine.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./engine"
+  },
+  {
+   "from": "src/lib/evolution/persistence.ts",
+   "to": "src/lib/evolution/validate.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./validate"
+  },
+  {
+   "from": "src/lib/evolution/presets.ts",
+   "to": "src/lib/evolution/engine.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./engine"
+  },
+  {
+   "from": "src/lib/evolution/protocol.ts",
+   "to": "src/lib/evolution/engine.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./engine"
+  },
+  {
+   "from": "src/lib/evolution/validate.ts",
+   "to": "src/lib/evolution/engine.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./engine"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/comparison.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./comparison.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/config.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./config.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/creature.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./creature.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/graph.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./graph.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/inspector.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./inspector.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/layout-client.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./layout-client.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/manifest.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./manifest.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/panzoom.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./panzoom.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/random.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./random.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/transformation.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./transformation.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/tree-layout.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./tree-layout.js"
+  },
+  {
+   "from": "src/lib/organism/app.js",
+   "to": "src/lib/organism/tree-renderer.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./tree-renderer.js"
+  },
+  {
+   "from": "src/lib/organism/comparison.js",
+   "to": "src/lib/organism/manifest.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./manifest.js"
+  },
+  {
+   "from": "src/lib/organism/creature.js",
+   "to": "src/lib/organism/random.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./random.js"
+  },
+  {
+   "from": "src/lib/organism/graph.js",
+   "to": "src/lib/organism/config.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./config.js"
+  },
+  {
+   "from": "src/lib/organism/inspector.js",
+   "to": "src/lib/organism/config.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./config.js"
+  },
+  {
+   "from": "src/lib/organism/layout-client.js",
+   "to": "src/lib/organism/layout-serialize.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./layout-serialize.js"
+  },
+  {
+   "from": "src/lib/organism/layout-client.js",
+   "to": "src/lib/organism/tree-layout.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./tree-layout.js"
+  },
+  {
+   "from": "src/lib/organism/layout-client.js",
+   "to": "src/workers/layout.worker.js",
+   "kind": "url",
+   "confidence": "confirmed",
+   "specifier": "../../workers/layout.worker.js"
+  },
+  {
+   "from": "src/lib/organism/layout-client.js",
+   "to": "src/workers/layout.worker.js",
+   "kind": "worker",
+   "confidence": "confirmed",
+   "specifier": "../../workers/layout.worker.js"
+  },
+  {
+   "from": "src/lib/organism/manifest.js",
+   "to": "src/lib/organism/config.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./config.js"
+  },
+  {
+   "from": "src/lib/organism/panzoom.js",
+   "to": "src/lib/organism/random.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./random.js"
+  },
+  {
+   "from": "src/lib/organism/transformation.js",
+   "to": "src/lib/organism/creature.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./creature.js"
+  },
+  {
+   "from": "src/lib/organism/transformation.js",
+   "to": "src/lib/organism/random.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./random.js"
+  },
+  {
+   "from": "src/lib/organism/transformation.js",
+   "to": "src/lib/organism/tree-layout.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./tree-layout.js"
+  },
+  {
+   "from": "src/lib/organism/tree-layout.js",
+   "to": "src/lib/organism/random.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./random.js"
+  },
+  {
+   "from": "src/lib/organism/tree-renderer.js",
+   "to": "src/lib/organism/config.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./config.js"
+  },
+  {
+   "from": "src/lib/organism/tree-renderer.js",
+   "to": "src/lib/organism/tree-layout.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./tree-layout.js"
+  },
+  {
+   "from": "src/pages/experiments/artificial-evolution/index.astro",
+   "to": "src/layouts/Base.astro",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../layouts/Base.astro"
+  },
+  {
+   "from": "src/pages/experiments/artificial-evolution/index.astro",
+   "to": "src/lib/evolution/app.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../lib/evolution/app"
+  },
+  {
+   "from": "src/pages/experiments/artificial-evolution/index.astro",
+   "to": "src/pages/index.astro",
+   "kind": "link",
+   "confidence": "inferred",
+   "specifier": "/"
+  },
+  {
+   "from": "src/pages/experiments/artificial-evolution/index.astro",
+   "to": "src/styles/evolution.css",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../styles/evolution.css"
+  },
+  {
+   "from": "src/pages/experiments/bad-apple/index.astro",
+   "to": "src/layouts/Base.astro",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../layouts/Base.astro"
+  },
+  {
+   "from": "src/pages/experiments/bad-apple/index.astro",
+   "to": "src/lib/badapple/player.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../lib/badapple/player"
+  },
+  {
+   "from": "src/pages/experiments/bad-apple/index.astro",
+   "to": "src/pages/index.astro",
+   "kind": "link",
+   "confidence": "inferred",
+   "specifier": "/"
+  },
+  {
+   "from": "src/pages/experiments/bad-apple/index.astro",
+   "to": "src/styles/badapple.css",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../styles/badapple.css"
+  },
+  {
+   "from": "src/pages/experiments/doom/index.astro",
+   "to": "src/layouts/Base.astro",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../layouts/Base.astro"
+  },
+  {
+   "from": "src/pages/experiments/doom/index.astro",
+   "to": "src/lib/doom/player.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../lib/doom/player.js"
+  },
+  {
+   "from": "src/pages/experiments/doom/index.astro",
+   "to": "src/pages/index.astro",
+   "kind": "link",
+   "confidence": "inferred",
+   "specifier": "/"
+  },
+  {
+   "from": "src/pages/experiments/doom/index.astro",
+   "to": "src/styles/doom.css",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../../styles/doom.css"
+  },
+  {
+   "from": "src/pages/index.astro",
+   "to": "src/layouts/Base.astro",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../layouts/Base.astro"
+  },
+  {
+   "from": "src/pages/index.astro",
+   "to": "src/scripts/home.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../scripts/home.js"
+  },
+  {
+   "from": "src/pages/index.astro",
+   "to": "src/site.config.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../site.config"
+  },
+  {
+   "from": "src/pages/logs/[id].astro",
+   "to": "src/layouts/Base.astro",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../layouts/Base.astro"
+  },
+  {
+   "from": "src/pages/logs/[id].astro",
+   "to": "src/pages/index.astro",
+   "kind": "link",
+   "confidence": "inferred",
+   "specifier": "/"
+  },
+  {
+   "from": "src/pages/logs/[id].astro",
+   "to": "src/site.config.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../../site.config"
+  },
+  {
+   "from": "src/pages/organism.astro",
+   "to": "src/layouts/Base.astro",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../layouts/Base.astro"
+  },
+  {
+   "from": "src/pages/organism.astro",
+   "to": "src/lib/organism/app.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../lib/organism/app.js"
+  },
+  {
+   "from": "src/pages/organism.astro",
+   "to": "src/styles/organism.css",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../styles/organism.css"
+  },
+  {
+   "from": "src/scripts/home.js",
+   "to": "src/pages/experiments/artificial-evolution/index.astro",
+   "kind": "link",
+   "confidence": "inferred",
+   "specifier": "/experiments/artificial-evolution/"
+  },
+  {
+   "from": "src/scripts/home.js",
+   "to": "src/pages/experiments/bad-apple/index.astro",
+   "kind": "link",
+   "confidence": "inferred",
+   "specifier": "/experiments/bad-apple/"
+  },
+  {
+   "from": "src/scripts/home.js",
+   "to": "src/scripts/theme.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "./theme.js"
+  },
+  {
+   "from": "src/workers/evolution.worker.ts",
+   "to": "src/lib/evolution/engine.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../lib/evolution/engine"
+  },
+  {
+   "from": "src/workers/evolution.worker.ts",
+   "to": "src/lib/evolution/protocol.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../lib/evolution/protocol"
+  },
+  {
+   "from": "src/workers/evolution.worker.ts",
+   "to": "src/lib/evolution/validate.ts",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../lib/evolution/validate"
+  },
+  {
+   "from": "src/workers/layout.worker.js",
+   "to": "src/lib/organism/layout-serialize.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../lib/organism/layout-serialize.js"
+  },
+  {
+   "from": "src/workers/layout.worker.js",
+   "to": "src/lib/organism/tree-layout.js",
+   "kind": "import",
+   "confidence": "confirmed",
+   "specifier": "../lib/organism/tree-layout.js"
+  }
+ ],
+ "external": {
+  "astro.config.mjs": [
+   "astro/config"
+  ],
+  "scripts/generate-architecture.mjs": [
+   "node:crypto",
+   "node:fs",
+   "node:path",
+   "node:url"
+  ],
+  "scripts/lib/dependencies.mjs": [
+   "node:fs",
+   "node:path"
+  ],
+  "src/content.config.ts": [
+   "astro/loaders",
+   "astro:content"
+  ],
+  "src/lib/evolution/app.ts": [
+   ").addEventListener("
+  ],
+  "src/pages/index.astro": [
+   "astro:content"
+  ],
+  "src/pages/logs/[id].astro": [
+   "astro:content"
+  ]
+ },
+ "metrics": {
+  "confirmed": 75,
+  "inferred": 8,
+  "unresolved": 0,
+  "hubs": [
+   {
+    "path": "src/layouts/Base.astro",
+    "usedBy": 6
+   },
+   {
+    "path": "src/lib/evolution/engine.ts",
+    "usedBy": 6
+   },
+   {
+    "path": "src/lib/organism/config.js",
+    "usedBy": 6
+   },
+   {
+    "path": "src/lib/organism/random.js",
+    "usedBy": 5
+   },
+   {
+    "path": "src/lib/organism/tree-layout.js",
+    "usedBy": 5
+   },
+   {
+    "path": "src/pages/index.astro",
+    "usedBy": 5
+   },
+   {
+    "path": "src/lib/evolution/validate.ts",
+    "usedBy": 3
+   },
+   {
+    "path": "src/lib/organism/graph.js",
+    "usedBy": 3
+   }
+  ],
+  "orphans": [
+   "astro.config.mjs",
+   "src/content.config.ts",
+   "src/lib/faces.ts"
+  ],
+  "cycles": [],
+  "externalPackages": [
+   ").addEventListener(",
+   "astro/config",
+   "astro/loaders",
+   "astro:content",
+   "node:crypto",
+   "node:fs",
+   "node:path",
+   "node:url"
+  ]
+ }
+}

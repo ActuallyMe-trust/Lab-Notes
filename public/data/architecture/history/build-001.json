@@ -1,0 +1,842 @@
+{
+ "schemaVersion": 1,
+ "projectName": "lnotes",
+ "buildId": "build-001-e52d90ba",
+ "seq": 1,
+ "treeHash": "e52d90ba0d23f94e68e5b1ad2fa0d7ba7cf66725",
+ "generatedAt": "2026-12-01T21:57:07.452Z",
+ "previousBuildId": null,
+ "changes": null,
+ "totals": {
+  "files": 62,
+  "directories": 25,
+  "bytes": 21688439
+ },
+ "root": {
+  "id": "d:",
+  "name": "lnotes",
+  "path": "",
+  "type": "directory",
+  "children": [
+   {
+    "id": "d:public",
+    "name": "public",
+    "path": "public",
+    "type": "directory",
+    "children": [
+     {
+      "id": "d:public/bad-apple",
+      "name": "bad-apple",
+      "path": "public/bad-apple",
+      "type": "directory",
+      "children": [
+       {
+        "id": "f:public/bad-apple/bad-apple.mp4",
+        "name": "bad-apple.mp4",
+        "path": "public/bad-apple/bad-apple.mp4",
+        "type": "file",
+        "extension": "mp4",
+        "size": 15142482,
+        "category": "asset",
+        "hash": "3e3fb1e89dbbeffb"
+       }
+      ]
+     },
+     {
+      "id": "d:public/doom",
+      "name": "doom",
+      "path": "public/doom",
+      "type": "directory",
+      "children": [
+       {
+        "id": "f:public/doom/doom.jsdos",
+        "name": "doom.jsdos",
+        "path": "public/doom/doom.jsdos",
+        "type": "file",
+        "extension": "jsdos",
+        "size": 2460866,
+        "category": "asset",
+        "hash": "eeba2efb4503dcfe"
+       }
+      ]
+     },
+     {
+      "id": "d:public/images",
+      "name": "images",
+      "path": "public/images",
+      "type": "directory",
+      "children": [
+       {
+        "id": "f:public/images/avatar.png",
+        "name": "avatar.png",
+        "path": "public/images/avatar.png",
+        "type": "file",
+        "extension": "png",
+        "size": 1752382,
+        "category": "asset",
+        "hash": "9b23bf3a42b92690"
+       }
+      ]
+     },
+     {
+      "id": "f:public/favicon.ico",
+      "name": "favicon.ico",
+      "path": "public/favicon.ico",
+      "type": "file",
+      "extension": "ico",
+      "size": 1752382,
+      "category": "asset",
+      "hash": "9b23bf3a42b92690"
+     },
+     {
+      "id": "f:public/favicon.svg",
+      "name": "favicon.svg",
+      "path": "public/favicon.svg",
+      "type": "file",
+      "extension": "svg",
+      "size": 432,
+      "category": "asset",
+      "hash": "62f47fd071f49d60"
+     }
+    ]
+   },
+   {
+    "id": "d:scripts",
+    "name": "scripts",
+    "path": "scripts",
+    "type": "directory",
+    "children": [
+     {
+      "id": "d:scripts/lib",
+      "name": "lib",
+      "path": "scripts/lib",
+      "type": "directory",
+      "children": [
+       {
+        "id": "f:scripts/lib/dependencies.mjs",
+        "name": "dependencies.mjs",
+        "path": "scripts/lib/dependencies.mjs",
+        "type": "file",
+        "extension": "mjs",
+        "size": 13180,
+        "category": "source",
+        "hash": "f710fdfd6e9158c5"
+       }
+      ]
+     },
+     {
+      "id": "f:scripts/generate-architecture.mjs",
+      "name": "generate-architecture.mjs",
+      "path": "scripts/generate-architecture.mjs",
+      "type": "file",
+      "extension": "mjs",
+      "size": 18533,
+      "category": "source",
+      "hash": "2af37644cf6e560b"
+     }
+    ]
+   },
+   {
+    "id": "d:src",
+    "name": "src",
+    "path": "src",
+    "type": "directory",
+    "children": [
+     {
+      "id": "d:src/content",
+      "name": "content",
+      "path": "src/content",
+      "type": "directory",
+      "children": [
+       {
+        "id": "d:src/content/logs",
+        "name": "logs",
+        "path": "src/content/logs",
+        "type": "directory",
+        "children": [
+         {
+          "id": "f:src/content/logs/POC-009-Artificial-Evolution.md",
+          "name": "POC-009-Artificial-Evolution.md",
+          "path": "src/content/logs/POC-009-Artificial-Evolution.md",
+          "type": "file",
+          "extension": "md",
+          "size": 13038,
+          "category": "content",
+          "hash": "2fce14ae40ed9974"
+         },
+         {
+          "id": "f:src/content/logs/bad-apple-render.md",
+          "name": "bad-apple-render.md",
+          "path": "src/content/logs/bad-apple-render.md",
+          "type": "file",
+          "extension": "md",
+          "size": 16458,
+          "category": "content",
+          "hash": "b9090000a930a5b4"
+         },
+         {
+          "id": "f:src/content/logs/build-documentation.md",
+          "name": "build-documentation.md",
+          "path": "src/content/logs/build-documentation.md",
+          "type": "file",
+          "extension": "md",
+          "size": 13174,
+          "category": "content",
+          "hash": "2acbf74758e076f5"
+         },
+         {
+          "id": "f:src/content/logs/doom.md",
+          "name": "doom.md",
+          "path": "src/content/logs/doom.md",
+          "type": "file",
+          "extension": "md",
+          "size": 11694,
+          "category": "content",
+          "hash": "8231f59cfb532837"
+         }
+        ]
+       },
+       {
+        "id": "f:src/content/README.md",
+        "name": "README.md",
+        "path": "src/content/README.md",
+        "type": "file",
+        "extension": "md",
+        "size": 0,
+        "category": "content",
+        "hash": "da39a3ee5e6b4b0d"
+       }
+      ]
+     },
+     {
+      "id": "d:src/layouts",
+      "name": "layouts",
+      "path": "src/layouts",
+      "type": "directory",
+      "children": [
+       {
+        "id": "f:src/layouts/Base.astro",
+        "name": "Base.astro",
+        "path": "src/layouts/Base.astro",
+        "type": "file",
+        "extension": "astro",
+        "size": 3256,
+        "category": "source",
+        "hash": "fbc143143dc6311f"
+       }
+      ]
+     },
+     {
+      "id": "d:src/lib",
+      "name": "lib",
+      "path": "src/lib",
+      "type": "directory",
+      "children": [
+       {
+        "id": "d:src/lib/badapple",
+        "name": "badapple",
+        "path": "src/lib/badapple",
+        "type": "directory",
+        "children": [
+         {
+          "id": "f:src/lib/badapple/player.ts",
+          "name": "player.ts",
+          "path": "src/lib/badapple/player.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 11517,
+          "category": "source",
+          "hash": "db0ff3118b568e1c"
+         },
+         {
+          "id": "f:src/lib/badapple/render.ts",
+          "name": "render.ts",
+          "path": "src/lib/badapple/render.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 2415,
+          "category": "source",
+          "hash": "4549452b1307d3b8"
+         }
+        ]
+       },
+       {
+        "id": "d:src/lib/doom",
+        "name": "doom",
+        "path": "src/lib/doom",
+        "type": "directory",
+        "children": [
+         {
+          "id": "f:src/lib/doom/fire.js",
+          "name": "fire.js",
+          "path": "src/lib/doom/fire.js",
+          "type": "file",
+          "extension": "js",
+          "size": 3898,
+          "category": "source",
+          "hash": "d6be53bead207927"
+         },
+         {
+          "id": "f:src/lib/doom/player.js",
+          "name": "player.js",
+          "path": "src/lib/doom/player.js",
+          "type": "file",
+          "extension": "js",
+          "size": 9600,
+          "category": "source",
+          "hash": "4800e4dbd1e61668"
+         }
+        ]
+       },
+       {
+        "id": "d:src/lib/evolution",
+        "name": "evolution",
+        "path": "src/lib/evolution",
+        "type": "directory",
+        "children": [
+         {
+          "id": "f:src/lib/evolution/app.ts",
+          "name": "app.ts",
+          "path": "src/lib/evolution/app.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 21301,
+          "category": "source",
+          "hash": "56ddd4f6b9f3ac55"
+         },
+         {
+          "id": "f:src/lib/evolution/engine.ts",
+          "name": "engine.ts",
+          "path": "src/lib/evolution/engine.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 22881,
+          "category": "source",
+          "hash": "410d8333df1facfd"
+         },
+         {
+          "id": "f:src/lib/evolution/persistence.ts",
+          "name": "persistence.ts",
+          "path": "src/lib/evolution/persistence.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 5306,
+          "category": "source",
+          "hash": "efa0fd14870c14b3"
+         },
+         {
+          "id": "f:src/lib/evolution/presets.ts",
+          "name": "presets.ts",
+          "path": "src/lib/evolution/presets.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 3008,
+          "category": "source",
+          "hash": "8f363cb47dbfa74a"
+         },
+         {
+          "id": "f:src/lib/evolution/protocol.ts",
+          "name": "protocol.ts",
+          "path": "src/lib/evolution/protocol.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 1364,
+          "category": "source",
+          "hash": "55e25d68742ad9f3"
+         },
+         {
+          "id": "f:src/lib/evolution/random.ts",
+          "name": "random.ts",
+          "path": "src/lib/evolution/random.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 513,
+          "category": "source",
+          "hash": "0d268e2884f50fb6"
+         },
+         {
+          "id": "f:src/lib/evolution/validate.ts",
+          "name": "validate.ts",
+          "path": "src/lib/evolution/validate.ts",
+          "type": "file",
+          "extension": "ts",
+          "size": 10550,
+          "category": "source",
+          "hash": "415f7d39fa817774"
+         }
+        ]
+       },
+       {
+        "id": "d:src/lib/organism",
+        "name": "organism",
+        "path": "src/lib/organism",
+        "type": "directory",
+        "children": [
+         {
+          "id": "f:src/lib/organism/app.js",
+          "name": "app.js",
+          "path": "src/lib/organism/app.js",
+          "type": "file",
+          "extension": "js",
+          "size": 31727,
+          "category": "source",
+          "hash": "af0fc54e69081c6d"
+         },
+         {
+          "id": "f:src/lib/organism/comparison.js",
+          "name": "comparison.js",
+          "path": "src/lib/organism/comparison.js",
+          "type": "file",
+          "extension": "js",
+          "size": 6495,
+          "category": "source",
+          "hash": "6459892477c9d100"
+         },
+         {
+          "id": "f:src/lib/organism/config.js",
+          "name": "config.js",
+          "path": "src/lib/organism/config.js",
+          "type": "file",
+          "extension": "js",
+          "size": 3658,
+          "category": "source",
+          "hash": "1957dfc02fdfe3b6"
+         },
+         {
+          "id": "f:src/lib/organism/creature.js",
+          "name": "creature.js",
+          "path": "src/lib/organism/creature.js",
+          "type": "file",
+          "extension": "js",
+          "size": 16554,
+          "category": "source",
+          "hash": "2dd84ead117393c4"
+         },
+         {
+          "id": "f:src/lib/organism/graph.js",
+          "name": "graph.js",
+          "path": "src/lib/organism/graph.js",
+          "type": "file",
+          "extension": "js",
+          "size": 7831,
+          "category": "source",
+          "hash": "57ebff950b6f0cd9"
+         },
+         {
+          "id": "f:src/lib/organism/inspector.js",
+          "name": "inspector.js",
+          "path": "src/lib/organism/inspector.js",
+          "type": "file",
+          "extension": "js",
+          "size": 6891,
+          "category": "source",
+          "hash": "1cac7fa376a716bf"
+         },
+         {
+          "id": "f:src/lib/organism/layout-client.js",
+          "name": "layout-client.js",
+          "path": "src/lib/organism/layout-client.js",
+          "type": "file",
+          "extension": "js",
+          "size": 3585,
+          "category": "source",
+          "hash": "f9a8df4627b45786"
+         },
+         {
+          "id": "f:src/lib/organism/layout-serialize.js",
+          "name": "layout-serialize.js",
+          "path": "src/lib/organism/layout-serialize.js",
+          "type": "file",
+          "extension": "js",
+          "size": 2882,
+          "category": "source",
+          "hash": "dc7fd1a3b3f66983"
+         },
+         {
+          "id": "f:src/lib/organism/manifest.js",
+          "name": "manifest.js",
+          "path": "src/lib/organism/manifest.js",
+          "type": "file",
+          "extension": "js",
+          "size": 10981,
+          "category": "source",
+          "hash": "de4f1c970e33672c"
+         },
+         {
+          "id": "f:src/lib/organism/panzoom.js",
+          "name": "panzoom.js",
+          "path": "src/lib/organism/panzoom.js",
+          "type": "file",
+          "extension": "js",
+          "size": 6687,
+          "category": "source",
+          "hash": "4c4a61ba5f93067d"
+         },
+         {
+          "id": "f:src/lib/organism/random.js",
+          "name": "random.js",
+          "path": "src/lib/organism/random.js",
+          "type": "file",
+          "extension": "js",
+          "size": 1577,
+          "category": "source",
+          "hash": "33b6dfa58bbb85a4"
+         },
+         {
+          "id": "f:src/lib/organism/transformation.js",
+          "name": "transformation.js",
+          "path": "src/lib/organism/transformation.js",
+          "type": "file",
+          "extension": "js",
+          "size": 20958,
+          "category": "source",
+          "hash": "d620e2fdc15fbb4b"
+         },
+         {
+          "id": "f:src/lib/organism/tree-layout.js",
+          "name": "tree-layout.js",
+          "path": "src/lib/organism/tree-layout.js",
+          "type": "file",
+          "extension": "js",
+          "size": 11137,
+          "category": "source",
+          "hash": "33b1db4e4beb14b1"
+         },
+         {
+          "id": "f:src/lib/organism/tree-renderer.js",
+          "name": "tree-renderer.js",
+          "path": "src/lib/organism/tree-renderer.js",
+          "type": "file",
+          "extension": "js",
+          "size": 16236,
+          "category": "source",
+          "hash": "86afc4173762381d"
+         }
+        ]
+       },
+       {
+        "id": "f:src/lib/faces.ts",
+        "name": "faces.ts",
+        "path": "src/lib/faces.ts",
+        "type": "file",
+        "extension": "ts",
+        "size": 412,
+        "category": "source",
+        "hash": "0494c91749359b2f"
+       }
+      ]
+     },
+     {
+      "id": "d:src/pages",
+      "name": "pages",
+      "path": "src/pages",
+      "type": "directory",
+      "children": [
+       {
+        "id": "d:src/pages/experiments",
+        "name": "experiments",
+        "path": "src/pages/experiments",
+        "type": "directory",
+        "children": [
+         {
+          "id": "d:src/pages/experiments/artificial-evolution",
+          "name": "artificial-evolution",
+          "path": "src/pages/experiments/artificial-evolution",
+          "type": "directory",
+          "children": [
+           {
+            "id": "f:src/pages/experiments/artificial-evolution/index.astro",
+            "name": "index.astro",
+            "path": "src/pages/experiments/artificial-evolution/index.astro",
+            "type": "file",
+            "extension": "astro",
+            "size": 11393,
+            "category": "source",
+            "hash": "a06cf92455743f90"
+           }
+          ]
+         },
+         {
+          "id": "d:src/pages/experiments/bad-apple",
+          "name": "bad-apple",
+          "path": "src/pages/experiments/bad-apple",
+          "type": "directory",
+          "children": [
+           {
+            "id": "f:src/pages/experiments/bad-apple/index.astro",
+            "name": "index.astro",
+            "path": "src/pages/experiments/bad-apple/index.astro",
+            "type": "file",
+            "extension": "astro",
+            "size": 4740,
+            "category": "source",
+            "hash": "9b673f657835ebde"
+           }
+          ]
+         },
+         {
+          "id": "d:src/pages/experiments/doom",
+          "name": "doom",
+          "path": "src/pages/experiments/doom",
+          "type": "directory",
+          "children": [
+           {
+            "id": "f:src/pages/experiments/doom/index.astro",
+            "name": "index.astro",
+            "path": "src/pages/experiments/doom/index.astro",
+            "type": "file",
+            "extension": "astro",
+            "size": 4754,
+            "category": "source",
+            "hash": "29b4f80d8aee2e05"
+           }
+          ]
+         },
+         {
+          "id": "f:src/pages/experiments/README.md",
+          "name": "README.md",
+          "path": "src/pages/experiments/README.md",
+          "type": "file",
+          "extension": "md",
+          "size": 0,
+          "category": "doc",
+          "hash": "da39a3ee5e6b4b0d"
+         }
+        ]
+       },
+       {
+        "id": "d:src/pages/logs",
+        "name": "logs",
+        "path": "src/pages/logs",
+        "type": "directory",
+        "children": [
+         {
+          "id": "f:src/pages/logs/[id].astro",
+          "name": "[id].astro",
+          "path": "src/pages/logs/[id].astro",
+          "type": "file",
+          "extension": "astro",
+          "size": 1291,
+          "category": "source",
+          "hash": "265ff100d4adde71"
+         }
+        ]
+       },
+       {
+        "id": "f:src/pages/index.astro",
+        "name": "index.astro",
+        "path": "src/pages/index.astro",
+        "type": "file",
+        "extension": "astro",
+        "size": 8687,
+        "category": "source",
+        "hash": "59360d69a642d12d"
+       },
+       {
+        "id": "f:src/pages/organism.astro",
+        "name": "organism.astro",
+        "path": "src/pages/organism.astro",
+        "type": "file",
+        "extension": "astro",
+        "size": 4390,
+        "category": "source",
+        "hash": "c91dac74d0de07f2"
+       }
+      ]
+     },
+     {
+      "id": "d:src/scripts",
+      "name": "scripts",
+      "path": "src/scripts",
+      "type": "directory",
+      "children": [
+       {
+        "id": "d:src/scripts/lib",
+        "name": "lib",
+        "path": "src/scripts/lib",
+        "type": "directory",
+        "children": []
+       },
+       {
+        "id": "f:src/scripts/home.js",
+        "name": "home.js",
+        "path": "src/scripts/home.js",
+        "type": "file",
+        "extension": "js",
+        "size": 11836,
+        "category": "source",
+        "hash": "adcb5594769056e8"
+       },
+       {
+        "id": "f:src/scripts/theme.js",
+        "name": "theme.js",
+        "path": "src/scripts/theme.js",
+        "type": "file",
+        "extension": "js",
+        "size": 1532,
+        "category": "source",
+        "hash": "ffa9c0019294b8dd"
+       }
+      ]
+     },
+     {
+      "id": "d:src/styles",
+      "name": "styles",
+      "path": "src/styles",
+      "type": "directory",
+      "children": [
+       {
+        "id": "f:src/styles/badapple.css",
+        "name": "badapple.css",
+        "path": "src/styles/badapple.css",
+        "type": "file",
+        "extension": "css",
+        "size": 2734,
+        "category": "style",
+        "hash": "f758edaa80a34394"
+       },
+       {
+        "id": "f:src/styles/doom.css",
+        "name": "doom.css",
+        "path": "src/styles/doom.css",
+        "type": "file",
+        "extension": "css",
+        "size": 4941,
+        "category": "style",
+        "hash": "e91980b318ee21d5"
+       },
+       {
+        "id": "f:src/styles/evolution.css",
+        "name": "evolution.css",
+        "path": "src/styles/evolution.css",
+        "type": "file",
+        "extension": "css",
+        "size": 3261,
+        "category": "style",
+        "hash": "a4b18da28aa5e8fb"
+       },
+       {
+        "id": "f:src/styles/global.css",
+        "name": "global.css",
+        "path": "src/styles/global.css",
+        "type": "file",
+        "extension": "css",
+        "size": 19738,
+        "category": "style",
+        "hash": "814212d5f93c2846"
+       },
+       {
+        "id": "f:src/styles/organism.css",
+        "name": "organism.css",
+        "path": "src/styles/organism.css",
+        "type": "file",
+        "extension": "css",
+        "size": 16223,
+        "category": "style",
+        "hash": "cb7db1dbf4ba3b14"
+       }
+      ]
+     },
+     {
+      "id": "d:src/workers",
+      "name": "workers",
+      "path": "src/workers",
+      "type": "directory",
+      "children": [
+       {
+        "id": "f:src/workers/evolution.worker.ts",
+        "name": "evolution.worker.ts",
+        "path": "src/workers/evolution.worker.ts",
+        "type": "file",
+        "extension": "ts",
+        "size": 4614,
+        "category": "source",
+        "hash": "6a48fc69d1e905be"
+       },
+       {
+        "id": "f:src/workers/layout.worker.js",
+        "name": "layout.worker.js",
+        "path": "src/workers/layout.worker.js",
+        "type": "file",
+        "extension": "js",
+        "size": 1284,
+        "category": "source",
+        "hash": "496bcae6c81d8ff8"
+       }
+      ]
+     },
+     {
+      "id": "f:src/content.config.ts",
+      "name": "content.config.ts",
+      "path": "src/content.config.ts",
+      "type": "file",
+      "extension": "ts",
+      "size": 794,
+      "category": "config",
+      "hash": "e242dbb2076414c8"
+     },
+     {
+      "id": "f:src/site.config.ts",
+      "name": "site.config.ts",
+      "path": "src/site.config.ts",
+      "type": "file",
+      "extension": "ts",
+      "size": 724,
+      "category": "config",
+      "hash": "423d0ddd4b96c3e0"
+     }
+    ]
+   },
+   {
+    "id": "f:.gitignore",
+    "name": ".gitignore",
+    "path": ".gitignore",
+    "type": "file",
+    "extension": "",
+    "size": 264,
+    "category": "config",
+    "hash": "9627302df93a5192"
+   },
+   {
+    "id": "f:astro.config.mjs",
+    "name": "astro.config.mjs",
+    "path": "astro.config.mjs",
+    "type": "file",
+    "extension": "mjs",
+    "size": 122,
+    "category": "config",
+    "hash": "a867cf7cf8a4b525"
+   },
+   {
+    "id": "f:package-lock.json",
+    "name": "package-lock.json",
+    "path": "package-lock.json",
+    "type": "file",
+    "extension": "json",
+    "size": 146746,
+    "category": "config",
+    "hash": "b77571eed0fdf7f5"
+   },
+   {
+    "id": "f:package.json",
+    "name": "package.json",
+    "path": "package.json",
+    "type": "file",
+    "extension": "json",
+    "size": 421,
+    "category": "config",
+    "hash": "5083909f05c9608a"
+   },
+   {
+    "id": "f:tsconfig.json",
+    "name": "tsconfig.json",
+    "path": "tsconfig.json",
+    "type": "file",
+    "extension": "json",
+    "size": 109,
+    "category": "config",
+    "hash": "407b2cf6f0e9b0bd"
+   }
+  ]
+ }
+}
